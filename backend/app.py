@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import json
+import os
 
 import joblib
 import pandas as pd
@@ -9,11 +10,16 @@ from flask import Flask, jsonify, request
 from flask_cors import CORS
 
 
-ROOT = Path(__file__).resolve().parents[1]
-ARTIFACT_DIR = ROOT / "backend" / "artifacts"
-DATA_PATH = ROOT / "data" / "student-mat.csv"
+BACKEND_DIR = Path(__file__).resolve().parent
+ROOT = BACKEND_DIR.parent
+ARTIFACT_DIR = BACKEND_DIR / "artifacts"
+LOCAL_DATA_PATH = BACKEND_DIR / "data" / "student-mat.csv"
+DATA_PATH = LOCAL_DATA_PATH if LOCAL_DATA_PATH.exists() else ROOT / "data" / "student-mat.csv"
 app = Flask(__name__)
-CORS(app)
+
+configured_origins = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173")
+allowed_origins = [origin.strip() for origin in configured_origins.split(",") if origin.strip()]
+CORS(app, resources={r"/api/*": {"origins": allowed_origins}})
 
 
 def load_metadata():
@@ -99,5 +105,9 @@ def predict():
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(
+        host=os.getenv("HOST", "0.0.0.0"),
+        port=int(os.getenv("PORT", "5000")),
+        debug=os.getenv("FLASK_DEBUG", "0") == "1",
+    )
 

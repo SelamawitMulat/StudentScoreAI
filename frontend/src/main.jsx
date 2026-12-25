@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import './styles.css';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const API = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api').replace(/\/$/, '');
 const numericFields = ['age', 'studytime', 'failures', 'absences', 'Medu', 'Fedu', 'goout', 'health'];
 const initialForm = { school: 'GP', sex: 'F', age: 17, studytime: 2, failures: 0, absences: 4, Medu: 3, Fedu: 2, goout: 3, health: 3, internet: 'yes', higher: 'yes' };
 const fields = [

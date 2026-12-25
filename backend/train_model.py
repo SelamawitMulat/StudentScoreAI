@@ -22,7 +22,11 @@ from sklearn.tree import DecisionTreeRegressor
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "student-mat.csv"
-ARTIFACT_DIR = ROOT / "backend" / "artifacts"
+BACKEND_DIR = Path(__file__).resolve().parent
+ARTIFACT_DIR = BACKEND_DIR / "artifacts"
+DEPLOYMENT_DATA_PATH = BACKEND_DIR / "data" / "student-mat.csv"
+if DEPLOYMENT_DATA_PATH.exists():
+    DATA_PATH = DEPLOYMENT_DATA_PATH
 
 # These are real columns from the UCI Student Performance dataset. They are
 # intentionally limited to information a student could know before final G3.

@@ -37,7 +37,43 @@ npm install
 npm run dev
 ```
 
-Open the Vite URL shown in the terminal. The frontend expects Flask at `http://localhost:5000/api`; set `VITE_API_URL` if the API uses another address.
+Open the Vite URL shown in the terminal. The frontend expects Flask at `http://localhost:5000/api` by default. Set `VITE_API_BASE_URL` if the API uses another address, for example `https://your-api.onrender.com/api`.
+
+## Deploy online
+
+### Deploy the Flask API to Render
+
+Create a new **Web Service** from the GitHub repository with these settings:
+
+- **Root Directory:** `backend`
+- **Runtime:** Python
+- **Build Command:** `pip install -r requirements.txt`
+- **Start Command:** `gunicorn app:app`
+
+Add this Render environment variable:
+
+```text
+CORS_ORIGINS=https://your-frontend.vercel.app
+```
+
+Replace the value with the final Vercel URL. Multiple origins can be separated with commas. Do not use `*` for production. Render provides `PORT` automatically; Flask also honors it when started directly.
+
+### Deploy the React frontend to Vercel
+
+Import the same GitHub repository as a Vercel project with these settings:
+
+- **Root Directory:** `frontend`
+- **Framework Preset:** Vite
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist`
+
+Add this Vercel environment variable for Production (and Preview if desired):
+
+```text
+VITE_API_BASE_URL=https://your-api.onrender.com/api
+```
+
+Redeploy after changing the variable because Vite embeds environment values during the build. The local fallback remains `http://localhost:5000/api` when the variable is not set.
 
 ## Dataset and model
 
