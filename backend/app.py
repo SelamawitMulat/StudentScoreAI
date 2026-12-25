@@ -41,6 +41,31 @@ def summary():
     return jsonify(metadata)
 
 
+@app.get("/api/model-comparison")
+def model_comparison():
+    metadata = load_metadata()
+    if metadata is None:
+        return error("Model artifacts are missing. Run python backend/train_model.py first.", 503)
+    return jsonify({
+        "selected_model": metadata["selected_model"],
+        "selection_criterion": metadata["selection_criterion"],
+        "models": metadata["model_comparison"],
+    })
+
+
+@app.get("/api/explainability")
+def explainability():
+    metadata = load_metadata()
+    if metadata is None:
+        return error("Model artifacts are missing. Run python backend/train_model.py first.", 503)
+    return jsonify({
+        "selected_model": metadata["selected_model"],
+        "available": metadata["feature_importance_available"],
+        "feature_importance": metadata["feature_importance"],
+        "message": "Feature importance shows model associations, not proof of causation.",
+    })
+
+
 @app.get("/api/data")
 def data_preview():
     metadata = load_metadata()

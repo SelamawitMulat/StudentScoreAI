@@ -6,7 +6,9 @@ StudentScoreAI is a beginner-friendly machine learning web application that expl
 
 - Dashboard with dataset statistics, score distribution, and model comparison
 - Prediction form using real UCI Student Performance columns
-- Baseline comparison between Linear Regression and Random Forest Regressor
+- Model comparison between Linear Regression, Decision Tree, Random Forest, and Gradient Boosting
+- Five-fold cross-validation on the training split plus held-out test metrics
+- Explainability page with aggregated tree feature importance and a causation warning
 - Reproducible training script with a held-out test set and saved model artifact
 - Explore-data page and a clean React/Vite interface
 
@@ -39,7 +41,9 @@ Open the Vite URL shown in the terminal. The frontend expects Flask at `http://l
 
 ## Dataset and model
 
-The included `data/student-mat.csv` is from the [UCI Student Performance dataset](https://archive.ics.uci.edu/dataset/320/student+performance). The training script uses a fixed random seed and an 80/20 train/test split. It compares Linear Regression and Random Forest Regressor using MAE, RMSE, and R², then saves the lower-RMSE model in `backend/artifacts/`.
+The included `data/student-mat.csv` is from the [UCI Student Performance dataset](https://archive.ics.uci.edu/dataset/320/student+performance). The training script uses a fixed random seed, an 80/20 train/test split, and five-fold cross-validation on the training split. It compares Linear Regression, Decision Tree Regressor, Random Forest Regressor, and Gradient Boosting Regressor using MAE, RMSE, and R². The selected model is the one with the lowest RMSE on the untouched test split, and all evaluation results are saved in `backend/artifacts/metadata.json`.
+
+The explainability view reports feature importance only for the selected tree-based model. Feature importance shows model associations, not proof of causation or a guaranteed effect on an individual student.
 
 ## Important note
 

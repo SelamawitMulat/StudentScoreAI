@@ -24,12 +24,155 @@
       "rmse": 4.31,
       "r2": 0.094
     },
+    "Decision Tree Regressor": {
+      "mae": 3.48,
+      "rmse": 4.462,
+      "r2": 0.029
+    },
     "Random Forest Regressor": {
       "mae": 3.318,
       "rmse": 4.063,
       "r2": 0.195
+    },
+    "Gradient Boosting Regressor": {
+      "mae": 3.43,
+      "rmse": 4.203,
+      "r2": 0.138
     }
   },
+  "cross_validation": {
+    "Linear Regression": {
+      "mae": 3.326,
+      "rmse": 4.307,
+      "r2": 0.054
+    },
+    "Decision Tree Regressor": {
+      "mae": 3.123,
+      "rmse": 4.315,
+      "r2": 0.043
+    },
+    "Random Forest Regressor": {
+      "mae": 2.928,
+      "rmse": 3.927,
+      "r2": 0.208
+    },
+    "Gradient Boosting Regressor": {
+      "mae": 3.073,
+      "rmse": 3.975,
+      "r2": 0.189
+    }
+  },
+  "model_comparison": [
+    {
+      "name": "Linear Regression",
+      "test": {
+        "mae": 3.446,
+        "rmse": 4.31,
+        "r2": 0.094
+      },
+      "cv": {
+        "mae": 3.326,
+        "rmse": 4.307,
+        "r2": 0.054
+      },
+      "selected": false
+    },
+    {
+      "name": "Decision Tree Regressor",
+      "test": {
+        "mae": 3.48,
+        "rmse": 4.462,
+        "r2": 0.029
+      },
+      "cv": {
+        "mae": 3.123,
+        "rmse": 4.315,
+        "r2": 0.043
+      },
+      "selected": false
+    },
+    {
+      "name": "Random Forest Regressor",
+      "test": {
+        "mae": 3.318,
+        "rmse": 4.063,
+        "r2": 0.195
+      },
+      "cv": {
+        "mae": 2.928,
+        "rmse": 3.927,
+        "r2": 0.208
+      },
+      "selected": true
+    },
+    {
+      "name": "Gradient Boosting Regressor",
+      "test": {
+        "mae": 3.43,
+        "rmse": 4.203,
+        "r2": 0.138
+      },
+      "cv": {
+        "mae": 3.073,
+        "rmse": 3.975,
+        "r2": 0.189
+      },
+      "selected": false
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "absences",
+      "importance": 0.2567
+    },
+    {
+      "feature": "failures",
+      "importance": 0.1773
+    },
+    {
+      "feature": "health",
+      "importance": 0.1064
+    },
+    {
+      "feature": "goout",
+      "importance": 0.0896
+    },
+    {
+      "feature": "age",
+      "importance": 0.0845
+    },
+    {
+      "feature": "Fedu",
+      "importance": 0.0667
+    },
+    {
+      "feature": "Medu",
+      "importance": 0.063
+    },
+    {
+      "feature": "studytime",
+      "importance": 0.0585
+    },
+    {
+      "feature": "sex",
+      "importance": 0.036
+    },
+    {
+      "feature": "internet",
+      "importance": 0.0263
+    },
+    {
+      "feature": "higher",
+      "importance": 0.018
+    },
+    {
+      "feature": "school",
+      "importance": 0.0172
+    }
+  ],
+  "feature_importance_available": true,
+  "selection_criterion": "Lowest RMSE on the held-out 20% test split",
+  "cv_folds": 5,
   "test_size": 0.2,
   "random_state": 42,
   "score_range": [
